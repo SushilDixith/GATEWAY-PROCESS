@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Journal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🌙 Dream Journal</h1>
+        <p>Capture your dreams before they fade away.</p>
+      </header>
+
+      <section class="card">
+        <h2>New Dream Entry</h2>
+        <form id="dream-form">
+          <label>
+            Title
+            <input id="title" name="title" type="text" maxlength="80" placeholder="Flying over mountains" required />
+          </label>
+
+          <div class="row">
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+            <label>
+              Mood
+              <select id="mood" name="mood">
+                <option value="Peaceful">Peaceful</option>
+                <option value="Happy">Happy</option>
+                <option value="Weird">Weird</option>
+                <option value="Scary">Scary</option>
+                <option value="Sad">Sad</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Dream Details
+            <textarea id="details" name="details" rows="5" maxlength="1200" placeholder="What happened in your dream?" required></textarea>
+          </label>
+
+          <label>
+            Tags (comma separated)
+            <input id="tags" name="tags" type="text" maxlength="120" placeholder="lucid, water, childhood" />
+          </label>
+
+          <button type="submit">Save Dream</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Your Dreams</h2>
+          <input id="search" type="search" placeholder="Search title, details, tags..." />
+        </div>
+        <ul id="dream-list" class="dream-list"></ul>
+        <p id="empty-state" class="empty">No dreams yet. Start your first entry above.</p>
+      </section>
+    </main>
+
+    <template id="dream-template">
+      <li class="dream-item">
+        <div class="dream-item__top">
+          <h3></h3>
+          <button class="delete-btn" type="button" aria-label="Delete dream">Delete</button>
+        </div>
+        <p class="meta"></p>
+        <p class="details"></p>
+        <div class="tag-list"></div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
